@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Companies - Stock Market Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .table-container {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        .search-focus:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">Indian Market Leaders - Corporate Data</h1>
+            <p class="text-slate-600">A detailed breakdown of top NSE/BSE listed companies, their workforce, physical footprint, and core operations.</p>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-blue-600 text-white p-6 rounded-xl shadow-lg">
+                <p class="text-blue-100 text-sm font-semibold uppercase">Total Companies</p>
+                <h3 class="text-4xl font-bold" id="total-companies">0</h3>
+            </div>
+            <div class="bg-emerald-600 text-white p-6 rounded-xl shadow-lg">
+                <p class="text-emerald-100 text-sm font-semibold uppercase">Est. Total Employees</p>
+                <h3 class="text-4xl font-bold" id="total-employees-stat">0</h3>
+            </div>
+            <div class="bg-indigo-600 text-white p-6 rounded-xl shadow-lg">
+                <p class="text-indigo-100 text-sm font-semibold uppercase">Retail Reach</p>
+                <h3 class="text-4xl font-bold">Pan-India</h3>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="mb-6 flex flex-col md:flex-row gap-4">
+            <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </span>
+                <input type="text" id="searchInput" placeholder="Search by company or industry..." 
+                    class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg bg-white text-slate-900 search-focus transition-all duration-200">
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container bg-white border border-slate-200 overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider border-r border-slate-100">Company Name</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider border-r border-slate-100">Main Work / Sector</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider border-r border-slate-100">Total Employees</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider border-r border-slate-100">Stores / Branches</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Primary Locations</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody" class="bg-white divide-y divide-slate-200">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <footer class="mt-8 text-center text-slate-400 text-sm">
+            <p>Data based on latest 2024-2025 corporate filings. Note: Numbers are approximate and subject to quarterly updates.</p>
+        </footer>
+    </div>
+
+    <script>
+        const companyData = [
+            {
+                name: "Reliance Industries Ltd (RIL)",
+                work: "Energy, Petrochemicals, Retail, Digital Services (Jio)",
+                employees: "403,303+",
+                stores: "18,800+ Retail Stores",
+                locations: "Jamnagar, Mumbai, All Major Cities, Rural Centers",
+                numericEmployees: 403303
+            },
+            {
+                name: "HDFC Bank Ltd",
+                work: "Banking & Financial Services",
+                employees: "214,521",
+                stores: "9,545 Branches, 21,000+ ATMs",
+                locations: "HQ Mumbai, 3,800+ Cities & Towns (Pan-India)",
+                numericEmployees: 214521
+            },
+            {
+                name: "Tata Consultancy Services (TCS)",
+                work: "IT Services, Consulting & Business Solutions",
+                employees: "601,546",
+                stores: "500+ Offices Globally",
+                locations: "Mumbai, Bengaluru, Chennai, Hyderabad, Delhi, Pune",
+                numericEmployees: 601546
+            },
+            {
+                name: "Avenue Supermarts (DMart)",
+                work: "Retail (Supermarkets & Hypermarkets)",
+                employees: "73,932 (Inc. Contractual)",
+                stores: "479+ Stores",
+                locations: "Maharashtra, Gujarat, Telangana, Karnataka, AP, MP",
+                numericEmployees: 73932
+            },
+            {
+                name: "Titan Company Ltd",
+                work: "Jewellery (Tanishq), Watches, Eyewear",
+                employees: "38,000+ (Ecosystem)",
+                stores: "2,710+ Retail Outlets",
+                locations: "HQ Bengaluru, Presence in 400+ Towns",
+                numericEmployees: 38000
+            },
+            {
+                name: "State Bank of India (SBI)",
+                work: "Public Sector Banking",
+                employees: "235,000+",
+                stores: "22,500+ Branches, 65,000+ ATMs",
+                locations: "Global presence, Every District in India",
+                numericEmployees: 235000
+            },
+            {
+                name: "Infosys Ltd",
+                work: "Next-gen Digital Services & Consulting",
+                employees: "317,000+",
+                stores: "95+ Development Centers",
+                locations: "Bengaluru, Pune, Hyderabad, Chennai, Mysore",
+                numericEmployees: 317000
+            },
+            {
+                name: "Bharti Airtel",
+                work: "Telecommunications & Digital Infrastructure",
+                employees: "20,000+ (Direct)",
+                stores: "1,200+ Airtel Stores",
+                locations: "Headquartered in New Delhi, Pan-India Coverage",
+                numericEmployees: 20000
+            },
+            {
+                name: "Larsen & Toubro (L&T)",
+                work: "Engineering, Procurement & Construction (EPC)",
+                employees: "55,000+ (Direct)",
+                stores: "Project sites & Regional Offices",
+                locations: "Mumbai, Chennai, Vadodara, Hazira, Kanchipuram",
+                numericEmployees: 55000
+            },
+            {
+                name: "ICICI Bank Ltd",
+                work: "Private Sector Banking",
+                employees: "130,000+",
+                stores: "6,000+ Branches",
+                locations: "Mumbai HQ, Urban & Rural Branches Nationwide",
+                numericEmployees: 130000
+            }
+        ];
+
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const totalCompEl = document.getElementById('total-companies');
+        const totalEmpEl = document.getElementById('total-employees-stat');
+
+        function renderTable(data) {
+            tableBody.innerHTML = '';
+            data.forEach(company => {
+                const row = `
+                    <tr class="hover:bg-slate-50 transition-colors duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900 border-r border-slate-100">${company.name}</td>
+                        <td class="px-6 py-4 text-sm text-slate-600 border-r border-slate-100">${company.work}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 border-r border-slate-100">
+                            <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded-md font-medium">${company.employees}</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-600 border-r border-slate-100">${company.stores}</td>
+                        <td class="px-6 py-4 text-sm text-slate-500">${company.locations}</td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        function updateStats() {
+            totalCompEl.textContent = companyData.length;
+            const sum = companyData.reduce((acc, curr) => acc + curr.numericEmployees, 0);
+            totalEmpEl.textContent = sum.toLocaleString() + "+";
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredData = companyData.filter(company => 
+                company.name.toLowerCase().includes(searchTerm) || 
+                company.work.toLowerCase().includes(searchTerm) ||
+                company.locations.toLowerCase().includes(searchTerm)
+            );
+            renderTable(filteredData);
+        });
+
+        // Initial render
+        renderTable(companyData);
+        updateStats();
+
+    </script>
+</body>
+</html>
+
